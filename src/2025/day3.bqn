@@ -28,7 +28,19 @@ PartOne ← {𝕊lines:
 }
 
 PartTwo ← {𝕊lines:
-	∞
+	F ← {𝕊line:
+		 d← •ParseFloat∘⋈¨ line
+		 •Show - ⌽ ↕3
+		 F ← {
+			 pmax← ⌈´ 𝕩↓ d
+			 pimax ← d⊐pmax 
+			 d ↩ (+⟜1 ⊑/ pimax⍷(↕≠d))⊸↓d
+			 pmax
+			}
+
+		•ParseFloat ∾ •Repr¨ F¨ - ⌽ ↕12
+	}
+	•Show +´ "nums" Rlog F¨ lines
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
@@ -59,11 +71,11 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # "part 2: " Log PartTwo data
 
 # sample
-1‿357 SolutionValidator PartOne data
+# 1‿357 SolutionValidator PartOne data
 # input
 # 1‿??? SolutionValidator PartOne data
 
 # sample
-# 2‿??? SolutionValidator PartTwo data
+# 2‿3121910778619 SolutionValidator PartTwo data
 # input
-# 2‿??? SolutionValidator PartTwo data
+2‿169347417057382 SolutionValidator PartTwo data
