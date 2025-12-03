@@ -1,6 +1,6 @@
 data ← •file.Lines "../../samples/2025/day3.txt"
 # data ↩ •file.Lines "../../samples/2025/day3_alt.txt"
-# data ↩ •file.Lines "../../inputs/2025/day3.txt"
+data ↩ •file.Lines "../../inputs/2025/day3.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -15,18 +15,14 @@ RLog ← {msg𝕊val:
 }
 
 PartOne ← {𝕊lines:
-	"biggest so far"Rlog big ← 2↑ line ← ⊑ lines
-	sv ← •Show ⟨⟩‿⟨⟩
-	line ↩ "818181911112111"
 	F ← {𝕊line:
-		"line" Rlog line
-		"d  " Rlog d← •ParseFloat∘⋈¨ line
-		"max" Rlog max← ⌈´ ¯1↓ d
-		"matches" Rlog imax ← ⊑ /max=d
-		"dd"Rlog dd ← (+⟜1 •Show ⊑/ imax⍷((↕≠)d))⊸↓d
-		"dmax" Rlog dmax← ⌈´ dd
-		"dmatches" Rlog dimax ← ⊑ /dmax=dd
-		•Show •ParseFloat ∾ •Repr¨ max‿dmax
+		 d← •ParseFloat∘⋈¨ line
+		 max← ⌈´ ¯1↓ d
+		 imax ← ⊑ /max=d
+		 dd ← (+⟜1 ⊑/ imax⍷((↕≠)d))⊸↓d
+		 dmax← ⌈´ dd
+		 dimax ← ⊑ /dmax=dd
+		•ParseFloat ∾ •Repr¨ max‿dmax
 	}
 	•Show +´ F¨ lines
 }
