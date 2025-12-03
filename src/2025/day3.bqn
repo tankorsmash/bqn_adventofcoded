@@ -28,19 +28,17 @@ PartOne ← {𝕊lines:
 }
 
 PartTwo ← {𝕊lines:
-	F ← {𝕊line:
-		 d← •ParseFloat∘⋈¨ line
-		 •Show - ⌽ ↕3
-		 F ← {
-			 pmax← ⌈´ 𝕩↓ d
-			 pimax ← d⊐pmax 
-			 d ↩ (+⟜1 ⊑/ pimax⍷(↕≠d))⊸↓d
-			 pmax
+	PerLine ← {𝕊line:
+		 d ← •ParseFloat∘⋈¨ line
+		 Iter ← {𝕊offset:
+			 max ← ⌈´ offset↓d
+			 d ↩ (1⊸+ ⊐⟜max)⊸↓d
+			 max
 			}
 
-		•ParseFloat ∾ •Repr¨ F¨ - ⌽ ↕12
+		•ParseFloat ∾ •Repr¨ Iter¨ - ⌽ ↕12
 	}
-	•Show +´ "nums" Rlog F¨ lines
+	+´ PerLine¨ lines
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
