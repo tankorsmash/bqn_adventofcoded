@@ -21,25 +21,48 @@ PartOne ← {𝕊lines:
 	# •Show ⍉ >lines
 	# •Exit •Show  ⍉ > ("abc"‿"def")
 	# "OG"Rlog og ← 3‿3⥊ ↕9
-	"OG"Rlog og ← >lines
+	og ← >lines
 	dfs ← (⌽˘⍉)‿(⍉⍉)‿(⍉⌽˘)‿⍉ # diagonal functions
 	ds ← {({(≠∘⊏𝕩)⥊'.'}⊸∾ ¯1↓ ("."⊸«˘))⌾𝕏 og }¨ dfs
-	"ds"⊸Rlog¨ ds
+	# "ds"⊸Rlog¨ ds
 	ofs ← ⊢‿(⌽˘)‿(⍉⌽˘)‿(⌽˘·⍉⌽˘) # ordinal functions
 	os ← {("."⊸»˘)⌾𝕏 og}¨ ofs
-	"os"⊸Rlog¨ os
-	•Show +´ ⥊ ('@'=og)× <⟜4 +´ '@'=¨ ds∾os
-	•Exit 0
+	# "os"⊸Rlog¨ os
+	+´ ⥊ ('@'=og)× <⟜4 +´ '@'=¨ ds∾os
 	# "unrot" Rlog ⌽˘ '.'«˘ "rot"Rlog ⌽˘ og
 	# "unrot2" Rlog ⍉⌽⍉⌽⍉⌽ ⌽˘ '.'«˘ "rot2"Rlog ⌽˘ ⍉⌽ og
 
 	# •Show  {(⍉⌽)⍟(⊣´𝕩) ⊢´𝕩}¨ {⊐⊸(((≠𝕩)⊸-)⊸⋈¨) 𝕩} "."⊸∾˘¨ •Show (⍉⌽)⍟(↕4) •Show 3‿3⥊ ↕9
 	# •Show  '.'∾˘¨ •Show (⍉⌽)⍟(↕4) >lines
-	∞
 }
 
 PartTwo ← {𝕊lines:
-	∞
+	og ← >lines
+
+	board ←og
+	scores ← ⟨⟩
+	Cond ← {𝕊board:
+			dfs ← (⌽˘⍉)‿(⍉⍉)‿(⍉⌽˘)‿⍉ # diagonal functions
+			ds ← {({(≠∘⊏𝕩)⥊'.'}⊸∾ ¯1↓ ("."⊸«˘))⌾𝕏 board }¨ dfs
+			ofs ← ⊢‿(⌽˘)‿(⍉⌽˘)‿(⌽˘·⍉⌽˘) # ordinal functions
+			os ← {("."⊸»˘)⌾𝕏 board}¨ ofs
+			m← ('@'=board)× <⟜4 +´ '@'=¨ ds∾os
+			0< +´ ⥊ m
+	}
+	Iter ← {𝕊board:
+			dfs ← (⌽˘⍉)‿(⍉⍉)‿(⍉⌽˘)‿⍉ # diagonal functions
+			ds ← {({(≠∘⊏𝕩)⥊'.'}⊸∾ ¯1↓ ("."⊸«˘))⌾𝕏 board }¨ dfs
+			ofs ← ⊢‿(⌽˘)‿(⍉⌽˘)‿(⌽˘·⍉⌽˘) # ordinal functions
+			os ← {("."⊸»˘)⌾𝕏 board}¨ ofs
+		m← ('@'=board)× <⟜4 +´ '@'=¨ ds∾os
+		score ← +´ ⥊ m
+		scores ∾⟜score↩
+
+		'.'¨⌾((/⥊m)⊸⊏⟜⥊) board
+	}
+	Iter •_while_ Cond og
+	+´ scores
+
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
@@ -70,11 +93,11 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # "part 2: " Log PartTwo data
 
 # sample
-# 1‿??? SolutionValidator PartOne data
+# 1‿13 SolutionValidator PartOne data
 # input
-# 1‿??? SolutionValidator PartOne data
+# 1‿1416 SolutionValidator PartOne data
 
 # sample
-# 2‿??? SolutionValidator PartTwo data
+2‿43 SolutionValidator PartTwo data
 # input
 # 2‿??? SolutionValidator PartTwo data
