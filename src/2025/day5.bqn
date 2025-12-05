@@ -1,6 +1,6 @@
 data ← •file.Lines "../../samples/2025/day5.txt"
 # data ↩ •file.Lines "../../samples/2025/day5_alt.txt"
-# data ↩ •file.Lines "../../inputs/2025/day5.txt"
+data ↩ •file.Lines "../../inputs/2025/day5.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -15,11 +15,17 @@ RLog ← {msg𝕊val:
 }
 
 PartOne ← {𝕊lines:
+	d ← 3‿5
+	n ← 5
+	F ← {n𝕊min‿max:
+		(min≤n)∧(n≤max)
+	}
+	# •Show n F d
+	# •Exit 0
 	rr‿ri ← 1⊸↓⌾(1⊸⊑) (+` 0=≠¨)⊸⊔ lines
-	•Show 3+↕ 3¬˜5
-	"r" Rlog r← ∧ ⍷ ∾´ {𝕨+↕ 𝕨¬˜𝕩}´¨ •ParseFloat⚇1 •Show 1⊸↓⌾(1⊸⊑)¨ (+` '-'⊸=)⊸⊔¨ "rr" Rlog rr
-	"i" Rlog i← •ParseFloat¨ ri
-	+´ i∊r
+	"r"Rlog r←  •ParseFloat⚇1 1⊸↓⌾(1⊸⊑)¨ (+` '-'⊸=)⊸⊔¨ rr
+	"i"Rlog i← •ParseFloat¨ ri
+	+´ {0≠≠/ 𝕩⊸F¨ r}¨ i
 }
 
 PartTwo ← {𝕊lines:
