@@ -15,21 +15,17 @@ RLog ← {msg𝕊val:
 }
 
 PartOne ← {𝕊lines:
-	line ← ⊑lines
-	"line" Rlog line ↩line∾" "
 	Parse ← {𝕊line:
-		"mask" Rlog mask ←("spac"Rlog ' '=line)×"   f"Rlog (»≠⊢) ' '= line
+		mask ←(' '=line)× (»≠⊢) ' '= line
 		(0≠≠¨)⊸/ ((/' '⊸≠)⊸⊏)¨ (+` mask)⊸⊔ line
 	}
-	•Show > Parse¨ lines
+	•Show +´ {{d𝕊𝕩: 𝕏´d}´ ((¯1⊸↓)⋈(¯1⊸⊑)) 𝕩}˘ ⍉ •BQN¨ data ← > Parse¨  {'×'¨⌾(('*'=𝕩)⊸/) 𝕩}¨ lines
 	# "line" Rlog line
 	# "   v" Rlog ∾•Fmt¨ v
 	# "   v" Rlog ∾•Fmt¨ vmask×v
 	•Exit 0
 }
 
-s ← "cbcz"
-•Show 'c'=s
 PartTwo ← {𝕊lines:
 	∞
 }
