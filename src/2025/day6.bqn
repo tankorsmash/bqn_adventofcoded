@@ -1,6 +1,6 @@
 data ← •file.Lines "../../samples/2025/day6.txt"
 # data ↩ •file.Lines "../../samples/2025/day6_alt.txt"
-# data ↩ •file.Lines "../../inputs/2025/day6.txt"
+data ↩ •file.Lines "../../inputs/2025/day6.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -19,11 +19,7 @@ PartOne ← {𝕊lines:
 		mask ←(' '=line)× (»≠⊢) ' '= line
 		(0≠≠¨)⊸/ ((/' '⊸≠)⊸⊏)¨ (+` mask)⊸⊔ line
 	}
-	•Show +´ {{d𝕊𝕩: 𝕏´d}´ ((¯1⊸↓)⋈(¯1⊸⊑)) 𝕩}˘ ⍉ •BQN¨ data ← > Parse¨  {'×'¨⌾(('*'=𝕩)⊸/) 𝕩}¨ lines
-	# "line" Rlog line
-	# "   v" Rlog ∾•Fmt¨ v
-	# "   v" Rlog ∾•Fmt¨ vmask×v
-	•Exit 0
+	+´ {{d𝕊𝕩: 𝕏´d}´ ((¯1⊸↓)⋈(¯1⊸⊑)) 𝕩}˘ ⍉ •BQN¨ data ← > Parse¨  {'×'¨⌾(('*'=𝕩)⊸/) 𝕩}¨ lines
 }
 
 PartTwo ← {𝕊lines:
@@ -54,13 +50,13 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 }
 
 
-"part 1: " Log PartOne data
+# "part 1: " Log PartOne data
 # "part 2: " Log PartTwo data
 
 # sample
-# 1‿??? SolutionValidator PartOne data
+# 1‿4277556 SolutionValidator PartOne data
 # input
-# 1‿??? SolutionValidator PartOne data
+1‿5346286649122 SolutionValidator PartOne data
 
 # sample
 # 2‿??? SolutionValidator PartTwo data
