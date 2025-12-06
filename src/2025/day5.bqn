@@ -1,6 +1,9 @@
+cursor_eraseline ← 1⊑ •Sh "tput"‿"el" #fetch strings once
+•Out cursor_eraseline ∾ 1⊑ •Sh "tput"‿"rmam" #disable linewrap, but only if you print it (I think)
+
 data ← •file.Lines "../../samples/2025/day5.txt"
 # data ↩ •file.Lines "../../samples/2025/day5_alt.txt"
-data ↩ •file.Lines "../../inputs/2025/day5.txt"
+# data ↩ •file.Lines "../../inputs/2025/day5.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -11,6 +14,11 @@ Log ← {msg𝕊val:
 }
 RLog ← {msg𝕊val:
 	•Show (msg)⋈val
+	val
+}
+
+SLog ← {msg𝕊val:
+	•Show (msg)
 	val
 }
 
@@ -28,8 +36,41 @@ PartOne ← {𝕊lines:
 	+´ {0≠≠/ 𝕩⊸F¨ r}¨ i
 }
 
+Iter ← {
+		lmin‿lmax𝕊ranges:
+		•Show "iter"
+			# "ranges"Rlog ranges
+			d←lmin‿lmax
+			# {0=≠ranges ?
+			# 	d∾ranges;
+			# 	# (min‿max)⊸∾⍟((•Show 0≠d⊸<¨)¨) ranges
+			# 	"huh"Rlog 0≠{𝕊r: d<¨r}¨ ranges
+			# 	ranges
+			# }
+			{0=≠ranges ?
+				(<d)∾ranges;
+
+				es_mask ← /{𝕊rmin‿rmax: # extend smallest
+						(lmin>rmin) ∧ (lmin<rmax) ∧ (lmax>rmax)
+				}¨ranges
+
+				{0=≠es_mask ?
+					∧ (<d)∾ranges;
+					({𝕊rmin‿rmax: rmin‿lmax}¨⌾(es_mask⊸⊏) ranges)⍟(0⊸≠≠) es_mask
+				}
+			}
+
+		; 𝕨𝕊𝕩: •Out 50⥊'.'⋄ •Out "invalid args:"⋄ "𝕨"RLog 𝕨⋄ "𝕩"Rlog 𝕩⋄!0
+	}
+
 PartTwo ← {𝕊lines:
-	∞
+	rr‿ri ← 1⊸↓⌾(1⊸⊑) (+` 0=≠¨)⊸⊔ lines
+	BuildRange ← {𝕨+↕ 𝕨¬˜𝕩}
+
+	r← "parsed" Rlog •ParseFloat⚇1 "raw ranges"SLog 1⊸↓⌾(1⊸⊑)¨ (+` '-'⊸=)⊸⊔¨ rr
+	first‿rest ← (1⊸↑⋈1⊸↓)r
+	first (Iter´) rest
+	•Exit 0
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
@@ -60,11 +101,21 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # "part 2: " Log PartTwo data
 
 # sample
-1‿3 SolutionValidator PartOne data
+# 1‿3 SolutionValidator PartOne data
 # input
 # 1‿??? SolutionValidator PartOne data
 
+total_tests ← 0
+Exp ← {str‿exp𝕊act:
+	total_tests 1⊸+↩
+	msg ← "Assertion failed! '"∾str∾"'"∾(@+10)∾"Expected:"∾(@+10)∾"	"∾(•Repr exp)∾(@+10)∾"Actual: "∾(@+10)∾"	"∾(•Repr act)∾(@+10)
+	msg!exp≡act}
+"simple"‿⟨3‿5⟩Exp 3‿5 Iter ⟨⟩
+"second"‿⟨3‿5, 10‿15⟩ Exp 10‿15 Iter ⟨3‿5⟩
+"extend smallest"‿⟨3‿6, 10‿15⟩ Exp 4‿6 Iter ⟨3‿5, 10‿15⟩
+•Show "Passes: "∾ •Fmt total_tests
+
 # sample
-# 2‿??? SolutionValidator PartTwo data
+# 2‿14 SolutionValidator PartTwo data
 # input
 # 2‿??? SolutionValidator PartTwo data
