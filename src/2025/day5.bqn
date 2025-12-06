@@ -38,7 +38,6 @@ PartOne ← {𝕊lines:
 
 Iter ← {
 		lmin‿lmax𝕊ranges:
-		•Show "iter"
 			# "ranges"Rlog ranges
 			d←lmin‿lmax
 			# {0=≠ranges ?
@@ -54,9 +53,17 @@ Iter ← {
 						(lmin>rmin) ∧ (lmin<rmax) ∧ (lmax>rmax)
 				}¨ranges
 
-				{0=≠es_mask ?
+				ss_mask ← /{𝕊rmin‿rmax: # shrink smallest
+						# (lmin>rmin) ∧ (lmin<rmax) ∧ (lmax>rmax)
+						(lmin<rmin) ∧ (lmin<rmax) ∧ (lmax>rmin) ∧ (lmax<rmax)
+				}¨ranges
+
+				{(0=≠es_mask)∧(0=≠ss_mask) ?
 					∧ (<d)∾ranges;
-					({𝕊rmin‿rmax: rmin‿lmax}¨⌾(es_mask⊸⊏) ranges)⍟(0⊸≠≠) es_mask
+					{(0=≠ss_mask) ?
+						{ ({𝕊rmin‿rmax: rmin‿lmax}¨⌾(es_mask⊸⊏) ranges)⍟(0⊸≠≠) es_mask};
+						{ ({𝕊rmin‿rmax: lmin‿rmax}¨⌾(ss_mask⊸⊏) ranges)⍟(0⊸≠≠) ss_mask}
+					}
 				}
 			}
 
@@ -66,11 +73,9 @@ Iter ← {
 PartTwo ← {𝕊lines:
 	rr‿ri ← 1⊸↓⌾(1⊸⊑) (+` 0=≠¨)⊸⊔ lines
 	BuildRange ← {𝕨+↕ 𝕨¬˜𝕩}
-
-	r← "parsed" Rlog •ParseFloat⚇1 "raw ranges"SLog 1⊸↓⌾(1⊸⊑)¨ (+` '-'⊸=)⊸⊔¨ rr
+	r← •ParseFloat⚇1 1⊸↓⌾(1⊸⊑)¨ (+` '-'⊸=)⊸⊔¨ rr
 	first‿rest ← (1⊸↑⋈1⊸↓)r
-	first (Iter´) rest
-	•Exit 0
+	+´ ¬˜´¨ first (Iter´) rest
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
@@ -112,10 +117,14 @@ Exp ← {str‿exp𝕊act:
 	msg!exp≡act}
 "simple"‿⟨3‿5⟩Exp 3‿5 Iter ⟨⟩
 "second"‿⟨3‿5, 10‿15⟩ Exp 10‿15 Iter ⟨3‿5⟩
+
 "extend smallest"‿⟨3‿6, 10‿15⟩ Exp 4‿6 Iter ⟨3‿5, 10‿15⟩
+"extend largest"‿⟨3‿5, 10‿20⟩ Exp 14‿20 Iter ⟨3‿5, 10‿15⟩
+"shrink smallest"‿⟨1‿5, 10‿15⟩ Exp 1‿4 Iter ⟨3‿5, 10‿15⟩
+"shrink largest"‿⟨3‿5, 5‿15⟩ Exp 5‿11 Iter ⟨3‿5, 10‿15⟩
 •Show "Passes: "∾ •Fmt total_tests
 
 # sample
-# 2‿14 SolutionValidator PartTwo data
+2‿14 SolutionValidator PartTwo data
 # input
 # 2‿??? SolutionValidator PartTwo data
