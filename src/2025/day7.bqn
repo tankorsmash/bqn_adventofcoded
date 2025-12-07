@@ -1,6 +1,6 @@
 data ← •file.Lines "../../samples/2025/day7.txt"
 # data ↩ •file.Lines "../../samples/2025/day7_alt.txt"
-# data ↩ •file.Lines "../../inputs/2025/day7.txt"
+data ↩ •file.Lines "../../inputs/2025/day7.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -73,9 +73,9 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # "part 2: " Log PartTwo data
 
 # sample
-1‿21 SolutionValidator PartOne data
+# 1‿21 SolutionValidator PartOne data
 # input
-# 1‿??? SolutionValidator PartOne data
+1‿1490 SolutionValidator PartOne data
 
 # sample
 # 2‿??? SolutionValidator PartTwo data
