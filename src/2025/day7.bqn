@@ -21,23 +21,24 @@ RLog ← {msg𝕊val:
 •Out 50⥊'-'
 
 PartOne ← {𝕊lines:
-	Iter← {next𝕊line:
+	Iter← {next𝕊sum‿line:
 		•Out ⋈@+10
 		"line"Rlog line
 		"next"Rlog next
 		prev ← /'|'=line
-		"|"Rlog p ←(≠line)↑/⁼prev # pipes
-		"^"Rlog c ← '^'=next
-		"X"Rlog x←p∧p≠c
-		"m"Rlog m ← (≠next)↑ /⁼ (0⊸≤)⊸/⍷∾(-⟜1⋈+⟜1)¨/c
-		{ 0=≠/m ? #TODO x?
-			"res1"Rlog line
+		"   |"Rlog p ←(≠line)↑/⁼prev # pipes
+		"   ^"Rlog c ← '^'=next
+		"   X"Rlog x←p≠c∧p
+		"nsum"Rlog nsum ← +´ p∧p=c #newsum
+		"newp"Rlog newp ← (≠next)↑ /⁼ (0⊸≤)⊸/⍷∾ (-⋈+)⟜1¨/c #next pipes
+		{ 0=≠/(x∨newp) ?
+			"cant have any added"!0=nsum
+			"res1"Rlog sum‿next
 			;
-			"res2"Rlog '|'¨⌾((x+m)⊸/) next
+			"res2"Rlog (nsum+sum)⋈ ('|'¨⌾((x+newp)⊸/) next)
 		}
 	}
-	Iter˝ ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
-	123
+	⊑ { 0‿(⊏𝕨) Iter˝ 𝕩}´ 1(↑⋈↓) ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
 }
 
 PartTwo ← {𝕊lines:
@@ -72,7 +73,7 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # "part 2: " Log PartTwo data
 
 # sample
-1‿14 SolutionValidator PartOne data
+1‿21 SolutionValidator PartOne data
 # input
 # 1‿??? SolutionValidator PartOne data
 
