@@ -1,6 +1,5 @@
 data ← •file.Lines "../../samples/2025/day7.txt"
-# data ↩ •file.Lines "../../samples/2025/day7_alt.txt"
-data ↩ •file.Lines "../../inputs/2025/day7.txt"
+# data ↩ •file.Lines "../../inputs/2025/day7.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -9,15 +8,12 @@ Log ← {msg𝕊val:
 	•Show (<msg)∾val
 	val
 }
-RLog ← {msg𝕊val:
-	•Show (msg)⋈val
+RLog ← {silence‿msg𝕊val:val;
+	msg𝕊val:
+	•Show msg⋈val
 	val
 }
 
-
-# •Show d←"^b^c^"
-# •Show m ← (≠d)↑ /⁼ (0⊸<)⊸/⍷∾(-⟜1⋈+⟜1)¨/'^'=d
-# •Show '|'¨⌾(m⊸/) d
 •Out 50⥊'-'
 
 PartOne ← {𝕊lines:
@@ -41,8 +37,31 @@ PartOne ← {𝕊lines:
 	⊑ { 0‿(⊏𝕨) Iter˝ 𝕩}´ 1(↑⋈↓) ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
 }
 
+in ← 0 # iter N
+ps ← ⟨⟩
 PartTwo ← {𝕊lines:
-	∞
+	Iter← {next𝕊sum‿line:
+		in +⟜1↩
+		•Out ⋈@+10
+		"line"Rlog line
+		"next"Rlog next
+		prev ← /'|'=line
+		"old|"Rlog p ←(≠line)↑/⁼prev # pipes
+		"nxt^"Rlog c ← '^'=next
+		@‿"   X"Rlog x←p≠c∧p
+		"nsum"Rlog nsum ← +´ p∧p=c #newsum
+		"c∧p "Rlog (≠/)⊸⋈⟜(⟨⟩˙⍟(0⊸=(≠/)))cap←c∧p
+		"newp"Rlog newp ← (≠next)↑ /⁼ (0⊸≤)⊸/⍷ {"added ps"Rlog 𝕩⋄ps (⋈𝕩)⊸∾↩⋄𝕩} ∾ (-⋈+)⟜1¨/c #next pipes
+		res← { 0=≠/(x∨newp) ?
+			"cant have any added"!0=nsum
+			"res1"Rlog sum‿next
+			;
+			"res2"Rlog ((2×+´cap)+sum)⋈ ('|'¨⌾((x+newp)⊸/) next)
+		}
+		# •Exit⍟(7⊸=) in
+		res
+	}
+	⊑ { 0‿(⊏𝕨) Iter˝ 𝕩}´ 1(↑⋈↓) ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
@@ -75,9 +94,9 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # sample
 # 1‿21 SolutionValidator PartOne data
 # input
-1‿1490 SolutionValidator PartOne data
+# 1‿1490 SolutionValidator PartOne data
 
 # sample
-# 2‿??? SolutionValidator PartTwo data
+2‿40 SolutionValidator PartTwo data
 # input
 # 2‿??? SolutionValidator PartTwo data
