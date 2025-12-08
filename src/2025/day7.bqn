@@ -1,5 +1,8 @@
 data ← •file.Lines "../../samples/2025/day7.txt"
-# data ↩ •file.Lines "../../inputs/2025/day7.txt"
+# data ↩ •file.Lines "../../samples/2025/day7_alt.txt"
+data ↩ •file.Lines "../../inputs/2025/day7.txt"
+
+nl ← @+10
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -15,6 +18,13 @@ RLog ← {silence‿msg𝕊val:val;
 }
 
 •Out 50⥊'-'
+{
+	ps ← 0‿3‿0‿5‿1
+	c ←  0‿1‿0‿1‿0
+	•Show (≠ps)↑ /⁼  ∾´ ∾´  (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨ /c
+}
+
+# •Exit 0
 
 PartOne ← {𝕊lines:
 	Iter← {next𝕊sum‿line:
@@ -34,34 +44,25 @@ PartOne ← {𝕊lines:
 			"res2"Rlog (nsum+sum)⋈ ('|'¨⌾((x+newp)⊸/) next)
 		}
 	}
-	⊑ { 0‿(⊏𝕨) Iter˝ 𝕩}´ 1(↑⋈↓) ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
+	⊑ { 0‿(⊏𝕨) Iter ˝ 𝕩}´ 1(↑⋈↓) ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
 }
 
-in ← 0 # iter N
-ps ← ⟨⟩
-PartTwo ← {𝕊lines:
-	Iter← {next𝕊sum‿line:
-		in +⟜1↩
-		•Out ⋈@+10
-		"line"Rlog line
-		"next"Rlog next
-		prev ← /'|'=line
-		"old|"Rlog p ←(≠line)↑/⁼prev # pipes
-		"nxt^"Rlog c ← '^'=next
-		@‿"   X"Rlog x←p≠c∧p
-		"nsum"Rlog nsum ← +´ p∧p=c #newsum
-		"c∧p "Rlog (≠/)⊸⋈⟜(⟨⟩˙⍟(0⊸=(≠/)))cap←c∧p
-		"newp"Rlog newp ← (≠next)↑ /⁼ (0⊸≤)⊸/⍷ {"added ps"Rlog 𝕩⋄ps (⋈𝕩)⊸∾↩⋄𝕩} ∾ (-⋈+)⟜1¨/c #next pipes
-		res← { 0=≠/(x∨newp) ?
-			"cant have any added"!0=nsum
-			"res1"Rlog sum‿next
-			;
-			"res2"Rlog ((2×+´cap)+sum)⋈ ('|'¨⌾((x+newp)⊸/) next)
-		}
-		# •Exit⍟(7⊸=) in
-		res
+PartTwoSecond ← {𝕊lines:
+	in ← 0
+	Iter← {next𝕊ps‿line:
+		in 1⊸+↩
+		•Out nl∾"-- Iter "∾(•Fmt in)∾" --"
+		"  ps"Rlog ps
+		# "line"Rlog ∾' '⊸∾¨ line
+		"next"Rlog ∾' '⊸∾¨ next
+		prev ← /'|'=line # pipes on current/prev line
+		"old|"Rlog p ←(≠line)↑ 0≠ps
+		"   c"Rlog c ← '^'=next
+		# "  nc"Rlog nc ←(≠next)↑ /⁼ ∾ •Show (-⋈+)⟜1¨/c #next pipes
+		"  nc"Rlog nc ←(≠next)↑ /⁼ ⟨⟩∾´ ⟨⟩∾´  (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨/c #next pipes
+		((¬c)×nc+ps)‿next
 	}
-	⊑ { 0‿(⊏𝕨) Iter˝ 𝕩}´ 1(↑⋈↓) ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
+	+´ ⊑ { (1⌾((⌊÷⟜2 ≠𝕩)⊸⊑)(≠𝕩)⥊0)‿(⊏𝕨) Iter ˝ 𝕩}´ 1(↑⋈↓)  ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
@@ -97,6 +98,7 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # 1‿1490 SolutionValidator PartOne data
 
 # sample
-2‿40 SolutionValidator PartTwo data
+# 2‿40 SolutionValidator PartTwo data
+2‿40 SolutionValidator PartTwoSecond data
 # input
 # 2‿??? SolutionValidator PartTwo data
