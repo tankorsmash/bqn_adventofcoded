@@ -18,11 +18,19 @@ RLog ← {silence‿msg𝕊val:val;
 }
 
 •Out 50⥊'-'
+# {
+# 	ps ← 0‿1000000000‿0‿20000000‿1
+# 	c ←  0‿1‿0‿1‿0
+# 	•Show (≠ps)↑ /⁼  ∾´ ∾´ (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨ /c
+# }
 {
-	ps ← 0‿3‿0‿5‿1
+	ps ← 0‿10‿0‿20‿1
 	c ←  0‿1‿0‿1‿0
-	•Show (≠ps)↑ /⁼  ∾´ ∾´  (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨ /c
-}
+	# •Show res ← (¬c)×(«⊸+ c⊏ps) + (»⊸+c⊏ps)
+	•Show res ← («+»)c×ps
+	•Show exp←10‿0‿30‿0‿20
+	"wrong"!exp≡res
+	}
 
 # •Exit 0
 
@@ -59,7 +67,8 @@ PartTwoSecond ← {𝕊lines:
 		"old|"Rlog p ←(≠line)↑ 0≠ps
 		"   c"Rlog c ← '^'=next
 		# "  nc"Rlog nc ←(≠next)↑ /⁼ ∾ •Show (-⋈+)⟜1¨/c #next pipes
-		"  nc"Rlog nc ←(≠next)↑ /⁼ ⟨⟩∾´ ⟨⟩∾´  (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨/c #next pipes
+		# "  nc"Rlog nc ←(≠next)↑ /⁼ ⟨⟩∾´ ⟨⟩∾´  (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨/c #next pipes
+		"  nc"Rlog nc←(«+»)c×ps
 		((¬c)×nc+ps)‿next
 	}
 	+´ ⊑ { (1⌾((⌊÷⟜2 ≠𝕩)⊸⊑)(≠𝕩)⥊0)‿(⊏𝕨) Iter ˝ 𝕩}´ 1(↑⋈↓)  ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
@@ -99,6 +108,6 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 
 # sample
 # 2‿40 SolutionValidator PartTwo data
-2‿40 SolutionValidator PartTwoSecond data
+# 2‿40 SolutionValidator PartTwoSecond data
 # input
-# 2‿??? SolutionValidator PartTwo data
+2‿3806264447357 SolutionValidator PartTwoSecond data
