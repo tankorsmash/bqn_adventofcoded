@@ -17,23 +17,6 @@ RLog ← {silence‿msg𝕊val:val;
 	val
 }
 
-•Out 50⥊'-'
-# {
-# 	ps ← 0‿1000000000‿0‿20000000‿1
-# 	c ←  0‿1‿0‿1‿0
-# 	•Show (≠ps)↑ /⁼  ∾´ ∾´ (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨ /c
-# }
-{
-	ps ← 0‿10‿0‿20‿1
-	c ←  0‿1‿0‿1‿0
-	# •Show res ← (¬c)×(«⊸+ c⊏ps) + (»⊸+c⊏ps)
-	•Show res ← («+»)c×ps
-	•Show exp←10‿0‿30‿0‿20
-	"wrong"!exp≡res
-	}
-
-# •Exit 0
-
 PartOne ← {𝕊lines:
 	Iter← {next𝕊sum‿line:
 		•Out ⋈@+10
@@ -56,22 +39,12 @@ PartOne ← {𝕊lines:
 }
 
 PartTwoSecond ← {𝕊lines:
-	in ← 0
 	Iter← {next𝕊ps‿line:
-		in 1⊸+↩
-		•Out nl∾"-- Iter "∾(•Fmt in)∾" --"
-		"  ps"Rlog ps
-		# "line"Rlog ∾' '⊸∾¨ line
-		"next"Rlog ∾' '⊸∾¨ next
-		prev ← /'|'=line # pipes on current/prev line
-		"old|"Rlog p ←(≠line)↑ 0≠ps
-		"   c"Rlog c ← '^'=next
-		# "  nc"Rlog nc ←(≠next)↑ /⁼ ∾ •Show (-⋈+)⟜1¨/c #next pipes
-		# "  nc"Rlog nc ←(≠next)↑ /⁼ ⟨⟩∾´ ⟨⟩∾´  (-⋈+)⟜1¨ (⊏⟜ps)⊸⥊¨/c #next pipes
-		"  nc"Rlog nc←(«+»)c×ps
+		c ← '^'=next
+		nc←(«+»)c×ps
 		((¬c)×nc+ps)‿next
 	}
-	+´ ⊑ { (1⌾((⌊÷⟜2 ≠𝕩)⊸⊑)(≠𝕩)⥊0)‿(⊏𝕨) Iter ˝ 𝕩}´ 1(↑⋈↓)  ⌽ {'|'¨⌾(('S'=𝕩)⊸/) 𝕩}˘ >lines
+	+´ ⊑ { (1⌾((⌊·÷⟜2≠)⊸⊑) (≠𝕩)⥊0)‿(⊏𝕨) Iter ˝ 𝕩}´ 1(↑⋈↓)  ⌽ >lines
 }
 
 SolutionValidator ← {part‿expected𝕊answer:
