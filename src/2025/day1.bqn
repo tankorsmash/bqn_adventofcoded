@@ -23,13 +23,11 @@ PartOne ← {𝕊lines:
 }
 
 PartTwo ← {𝕊lines:
-	starting_value ← ⋈50
 	ns ← •ParseFloat¨ (' '⊸≠)⊸/¨ {' '¨⌾(('R'⊸=𝕩)⊸/) '-'¨⌾(('L'⊸=𝕩)⊸/)𝕩}¨ lines
-	Rotate ← {vals𝕊dir:
-	 vals∾ 1↓ 100| (¯1⊑ vals)+ (×dir)×↕1+|dir
+	Rotate ← {dir𝕊vals:
+		vals∾ 1↓ 100| (¯1⊑ vals)+ (×dir)×↕1+|dir
 	}
-	res ← +´ are_zero← 0= rotated ← starting_value Rotate˜´ ⌽ ns
-	res
+	+´ 0= (⋈50) Rotate´ ⌽ ns
 }
 
 total_tests ← 0
