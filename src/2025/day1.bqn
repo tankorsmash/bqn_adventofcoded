@@ -18,24 +18,32 @@ RLog ← {msg𝕊val:
 
 PartOne ← {𝕊lines:
 	starting_value ← 50
-	ns ← •ParseFloat¨ (' '⊸≠)⊸/¨ {' '¨⌾(('R'⊸=𝕩)⊸/) '-'¨⌾(('L'⊸=𝕩)⊸/)𝕩}¨ data
-	+´ 0= •Show starting_value (100⊸|∘+)` ns
+	ns ← •ParseFloat¨ (' '⊸≠)⊸/¨ {' '¨⌾(('R'⊸=𝕩)⊸/) '-'¨⌾(('L'⊸=𝕩)⊸/)𝕩}¨ lines
+	+´ 0= starting_value (100⊸|∘+)` ns
 }
 
 PartTwo ← {𝕊lines:
-	starting_value ← "starts   " RLog ⋈50
-	"inputs" Rlog ns ← •ParseFloat¨ (' '⊸≠)⊸/¨ {' '¨⌾(('R'⊸=𝕩)⊸/) '-'¨⌾(('L'⊸=𝕩)⊸/)𝕩}¨ data
-	# starting_value ← "starts   " RLog ⋈3
-	# "inputs" Rlog ns ← ¯10‿7‿5
+	starting_value ← ⋈50
+	ns ← •ParseFloat¨ (' '⊸≠)⊸/¨ {' '¨⌾(('R'⊸=𝕩)⊸/) '-'¨⌾(('L'⊸=𝕩)⊸/)𝕩}¨ lines
 	Rotate ← {vals𝕊dir:
-	 # val + dir
-
-	 # "dir" RLog dir
-	 # "val" RLog vals
-	 vals∾ 1↓ 100| ( ¯1⊑ vals) + (×dir)×↕|dir
+	 vals∾ 1↓ 100| (¯1⊑ vals)+ (×dir)×↕1+|dir
 	}
-	+´ are_zero← 0= "rotated" Rlog starting_value Rotate˜´ ⌽ ns
+	res ← +´ are_zero← 0= rotated ← starting_value Rotate˜´ ⌽ ns
+	res
 }
+
+total_tests ← 0
+Exp ← {str‿exp𝕊act:
+	total_tests 1⊸+↩
+	msg ← "Assertion failed! '"∾str∾"'"∾(@+10)∾"Expected:"∾(@+10)∾"	"∾(•Repr exp)∾(@+10)∾"Actual: "∾(@+10)∾"	"∾(•Repr act)∾(@+10)
+	msg!exp≡act}
+
+" "‿0 Exp PartTwo "L1"‿"R1"‿"L1"‿"R1"
+" "‿1 Exp PartTwo "L50"‿"L1"
+" "‿2 Exp PartTwo "L50"‿"L1"‿"R10"
+" "‿0 Exp PartTwo "R1"‿"R1"
+
+" "‿1 Exp PartTwo "R49"‿"R1" #FIXME
 
 SolutionValidator ← {part‿expected𝕊answer:
 	max_length ← expected ⌈○(≠•Fmt)  answer
@@ -51,29 +59,30 @@ Expected: "∾({»⍟(max_length⊸-≠𝕩) max_length⊸↑𝕩} •Fmt expect
 AtLeastPartialSolutionValidator ← {part‿expected𝕊answer:
 	err_msg ← ("Part "∾(•Fmt part)∾" is too low! Got instead: "∾(•Fmt answer))
 	err_msg!expected<answer
-	•Show "Correctly solved Part "∾(•Fmt part)∾": "∾(•Fmt answer)
+	•Show "Correctly at least Part "∾(•Fmt part)∾": "∾(•Fmt answer)
 }
 
 AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 	err_msg ← ("Part "∾(•Fmt part)∾" is too high! Got instead: "∾(•Fmt answer))
 	err_msg!expected> answer
-	•Show "Correctly solved Part "∾(•Fmt part)∾": "∾(•Fmt answer)
+	•Show "Correctly at most Part "∾(•Fmt part)∾": "∾(•Fmt answer)
 }
 
 
-"part 1: " Log PartOne data
+# "part 1: " Log PartOne data
 # "part 2: " Log PartTwo data
 
 # sample
 # 1‿??? SolutionValidator PartOne data
 # input
-# 1‿??? SolutionValidator PartOne data
+# 1‿1081 SolutionValidator PartOne data
 
 # sample
 # 2‿6 SolutionValidator PartTwo data
-2‿6620 AtLeastPartialSolutionValidator PartTwo data
+# 2‿6620 AtLeastPartialSolutionValidator PartTwo data
 # too low: 6620
 # close: 6658
+# close: 6676
 # too high: 6706
 # input
-# 2‿??? SolutionValidator PartTwo data
+2‿6689 SolutionValidator PartTwo data
