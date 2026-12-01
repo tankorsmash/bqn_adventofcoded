@@ -75,7 +75,7 @@ SafeCreateFile ← {𝕊filepath:
 •Out SafeCreateFile inputs_filename
 •Out "Creating sample file: " ∾ StripRoot sample_filename
 •Out SafeCreateFile sample_filename
-•Out "Creating source file: " ∾ source_filename
+•Out "Creating source file: " ∾ StripRoot source_filename
 •Out SafeCreateFile source_filename
 
 

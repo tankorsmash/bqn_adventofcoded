@@ -21,8 +21,7 @@ RLog ← {msg𝕊val:
 
 
 PartOne ← {𝕊lines:
-	# "data"RLog data
-	ranges←•ParseFloat⚇1 (1⊸↓⌾(1⊸⊑))¨ (+`'-'⊸=)⊸⊔¨ (','⊸≠)⊸/¨ (+`','⊸=)⊸⊔ data
+	ranges←•ParseFloat⚇1 (1⊸↓⌾(1⊸⊑))¨ (+`'-'⊸=)⊸⊔¨ (','⊸≠)⊸/¨ (+`','⊸=)⊸⊔ •file.Lines "../../inputs/2025/day2.txt"
 	+´ •ParseFloat¨ ((÷⟜1∘≠¨)(↑≡↓)¨⊢)⊸/ (0=2|≠¨)⊸/ •Repr¨ ∾ {𝕨+↕ 𝕨¬˜𝕩}´¨ ranges
 }
 
@@ -33,17 +32,12 @@ PartTwo ← {𝕊lines:
 		expected← (1⌾⊑(len)⥊0)⥊˜len×(≠d)÷len
 		mask≡expected
 	}
-
-	# "data"RLog data
-	ranges←•ParseFloat⚇1 (1⊸↓⌾(1⊸⊑))¨ (+`'-'⊸=)⊸⊔¨ (','⊸≠)⊸/¨ (+`','⊸=)⊸⊔ data
-	•Show "ranges"
+	•Show 1
+	ranges←•ParseFloat⚇1 (1⊸↓⌾(1⊸⊑))¨ (+`'-'⊸=)⊸⊔¨ (','⊸≠)⊸/¨ (+`','⊸=)⊸⊔ lines
+	•Show 2
 	nums ← ∾ {𝕨+↕ 𝕨¬˜𝕩}´¨ ranges
-	"max nums" RLog ⌈´ nums
-	•Show "nums"
+	•Show 3
 	res ← +´ {0≠≠ d⊸F¨⊸/ ((⌊÷⟜2≠d)⊸≥ ≠¨)⊸/ 1↓↑ d←•Repr 𝕩}¨⊸/ nums
-	•Show "res"
-	res
-
 }
 
 SolutionValidator ← {part‿expected𝕊answer:

@@ -15,16 +15,16 @@ RLog ← {msg𝕊val:
 }
 
 PartOne ← {𝕊lines:
-	F ← {𝕊line:
-		 d← •ParseFloat∘⋈¨ line
-		 max← ⌈´ ¯1↓ d
-		 imax ← ⊑ /max=d
-		 dd ← (+⟜1 ⊑/ imax⍷((↕≠)d))⊸↓d
-		 dmax← ⌈´ dd
-		 dimax ← ⊑ /dmax=dd
-		•ParseFloat ∾ •Repr¨ max‿dmax
+	PerLine ← {𝕊line:
+		 d ← •ParseFloat∘⋈¨ line
+		 Iter ← {𝕊offset:
+			 max ← ⌈´ offset↓d
+			 d ↩ (1⊸+ ⊐⟜max)⊸↓d
+			 max
+			}
+		•ParseFloat ∾ •Repr¨ Iter¨ - ⌽ ↕2
 	}
-	•Show +´ F¨ lines
+	+´ PerLine¨ lines
 }
 
 PartTwo ← {𝕊lines:
@@ -35,7 +35,6 @@ PartTwo ← {𝕊lines:
 			 d ↩ (1⊸+ ⊐⟜max)⊸↓d
 			 max
 			}
-
 		•ParseFloat ∾ •Repr¨ Iter¨ - ⌽ ↕12
 	}
 	+´ PerLine¨ lines
@@ -71,7 +70,7 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # sample
 # 1‿357 SolutionValidator PartOne data
 # input
-# 1‿??? SolutionValidator PartOne data
+1‿17109 SolutionValidator PartOne data
 
 # sample
 # 2‿3121910778619 SolutionValidator PartTwo data

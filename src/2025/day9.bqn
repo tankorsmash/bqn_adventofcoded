@@ -15,12 +15,10 @@ RLog ← {msg𝕊val:
 }
 
 PartOne ← {𝕊lines:
-	•Show > reds ← •ParseFloat⚇1 1⊸↓¨¨ 1⊸↓¨ (+`','⊸=¨)⊸⊔¨ ","⊸∾¨ lines
-	# •Show d← {(+´•Show ) | (•Show 𝕨)-(•Show 𝕩)}⌜˜ reds
-	•Show d← +´∘|∘-⌜˜ •Show reds
-	# "mxmy" Rlog mx‿my ← ((⌈´0⊸⊑¨)⋈(⌊´1⊸⊑¨)) •Show reds
-	" rows" Rlog rows ← ≠reds
-	•Show ×´ "diff" Rlog 1+ (|-)´ "corners" Rlog (⊑⟜reds)¨⊑ (rows⊸| ⋈ ⌊∘÷⟜rows)¨ •Show /⥊(⌈´⥊d)=d
+	•Show > reds ← •ParseFloat⚇1 1⊸↓¨¨ 1⊸↓¨ (+`','⊸=¨)⊸⊔¨ ","⊸∾¨ lines # turn file into a list of pairs of ints
+	•Show d← +´∘|∘-⌜˜ •Show reds #'d' is a grid of distances between all the #s
+	rows ← ≠reds # number of #s
+	•Show ×´ 1+ (|-)´ (⊑⟜reds)¨⊑ (rows⊸| ⋈ ⌊∘÷⟜rows)¨ /⥊(⌈´⥊d)=d # find the smallest distance, translate it back into the two positions, and calculate the area
 }
 
 PartTwo ← {𝕊lines:
@@ -56,15 +54,15 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 }
 
 
-"part 1: " Log PartOne data
+# "part 1: " Log PartOne data
 # "part 2: " Log PartTwo data
 
 # sample
-# 1‿50 SolutionValidator PartOne data
+1‿50 SolutionValidator PartOne data
 # input
 # 1‿4749929916 SolutionValidator PartOne data
 
 # sample
-2‿24 SolutionValidator PartTwo data
+# 2‿24 SolutionValidator PartTwo data
 # input
 # 2‿??? SolutionValidator PartTwo data

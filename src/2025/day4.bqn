@@ -3,7 +3,7 @@ cursor_eraseline ← 1⊑ •Sh "tput"‿"el" #fetch strings once
 
 data ← •file.Lines "../../samples/2025/day4.txt"
 # data ↩ •file.Lines "../../samples/2025/day4_alt.txt"
-# data ↩ •file.Lines "../../inputs/2025/day4.txt"
+data ↩ •file.Lines "../../inputs/2025/day4.txt"
 
 # dyadic show but returns paired args
 DShow ← {•Show 𝕨‿𝕩⋄ 𝕩}
@@ -41,22 +41,20 @@ PartTwo ← {𝕊lines:
 
 	board ←og
 	scores ← ⟨⟩
+	lastBoard ← @
 	Cond ← {𝕊board:
-			dfs ← (⌽˘⍉)‿(⍉⍉)‿(⍉⌽˘)‿⍉ # diagonal functions
-			ds ← {({(≠∘⊏𝕩)⥊'.'}⊸∾ ¯1↓ ("."⊸«˘))⌾𝕏 board }¨ dfs
-			ofs ← ⊢‿(⌽˘)‿(⍉⌽˘)‿(⌽˘·⍉⌽˘) # ordinal functions
-			os ← {("."⊸»˘)⌾𝕏 board}¨ ofs
-			m← ('@'=board)× <⟜4 +´ '@'=¨ ds∾os
-			0< +´ ⥊ m
+			res ← board ≢ lastBoard
+			lastBoard ↩ board
+			res
+
 	}
 	Iter ← {𝕊board:
-			dfs ← (⌽˘⍉)‿(⍉⍉)‿(⍉⌽˘)‿⍉ # diagonal functions
-			ds ← {({(≠∘⊏𝕩)⥊'.'}⊸∾ ¯1↓ ("."⊸«˘))⌾𝕏 board }¨ dfs
-			ofs ← ⊢‿(⌽˘)‿(⍉⌽˘)‿(⌽˘·⍉⌽˘) # ordinal functions
-			os ← {("."⊸»˘)⌾𝕏 board}¨ ofs
+		dfs ← (⌽˘⍉)‿(⍉⍉)‿(⍉⌽˘)‿⍉ # diagonal functions
+		ds ← {({(≠∘⊏𝕩)⥊'.'}⊸∾ ¯1↓ ("."⊸«˘))⌾𝕏 board }¨ dfs
+		ofs ← ⊢‿(⌽˘)‿(⍉⌽˘)‿(⌽˘·⍉⌽˘) # ordinal functions
+		os ← {("."⊸»˘)⌾𝕏 board}¨ ofs
 		m← ('@'=board)× <⟜4 +´ '@'=¨ ds∾os
-		score ← +´ ⥊ m
-		scores ∾⟜score↩
+		scores ∾⟜(+´ ⥊ m)↩
 
 		'.'¨⌾((/⥊m)⊸⊏⟜⥊) board
 	}
@@ -89,7 +87,7 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 }
 
 
-"part 1: " RLog PartOne data
+# "part 1: " RLog PartOne data
 # "part 2: " Log PartTwo data
 
 # sample
@@ -98,6 +96,6 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 # 1‿1416 SolutionValidator PartOne data
 
 # sample
-2‿43 SolutionValidator PartTwo data
+# 2‿43 SolutionValidator PartTwo data
 # input
-# 2‿??? SolutionValidator PartTwo data
+2‿9086 SolutionValidator PartTwo data
