@@ -17,18 +17,11 @@ RLog ← {msg𝕊val:
 leg ← "roygbv"
 start ← 'v'
 PartOne ← {𝕊lines:
-	"leg"Log >⍉(↕∘≠)⊸(⋈¨)leg
-	d← leg⊐∾lines
-
-	"leg"Log ⋈leg
 	Iter ← {next𝕊acc:
-	  •Out ""
-		"acc"Log (>·⊏⟜leg 6⊸|)⊸∾ 6|acc
-		"next"Log (>·⊏⟜leg 6⊸|)⊸∾next
-		"pre"Log steps← (6|acc) -˜ next
-		"acc"Log acc + "steps"Log {steps≤0 ? steps+6; steps}
+		steps← (6|acc) -˜ next
+		acc + {steps≤0 ? steps+6; steps}
 	}
-	0 Iter´ ⌽d
+	0 Iter´ ⌽leg⊐∾lines
 }
 
 PartTwo ← {𝕊lines:
