@@ -17,11 +17,7 @@ RLog ← {msg𝕊val:
 leg ← "roygbv"
 start ← 'v'
 PartOne ← {𝕊lines:
-	Iter ← {next𝕊acc:
-		steps← (6|acc) -˜ next
-		acc + {steps≤0 ? steps+6; steps}
-	}
-	0 Iter´ ⌽leg⊐∾lines
+	0 (⊢+⊣+⟜6⍟(≤⟜0)∘-6⊸|∘⊢)´ ⌽leg⊐∾lines
 }
 
 PartTwo ← {𝕊lines:
@@ -52,13 +48,13 @@ AtMostPartialSolutionValidator ← {part‿expected𝕊answer:
 }
 
 
-"part 1: " Log PartOne data
+# "part 1: " Log PartOne data
 # "part 2: " Log PartTwo data
 
 # sample
 # 1‿30 SolutionValidator PartOne data
 # input
-# 1‿??? SolutionValidator PartOne data
+1‿3714 SolutionValidator PartOne data
 
 # sample
 # 2‿??? SolutionValidator PartTwo data
