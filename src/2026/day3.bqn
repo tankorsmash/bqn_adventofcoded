@@ -16,17 +16,23 @@ RLog ← {msg𝕊val:
 	val
 }
 
+# •Exit •Show ↓↕5
 PartOne ← {𝕊lines:
+	start ← •Monotime @
 	# •Exit •Show >⍉∘⌽⍟(↕4) •Show >lines
 	GenSquares ← {scale𝕊src: (scale×(1‿0)‿(0‿1)‿(1‿1))⊸+˘ src}
-	"max"Log max ← ≠lines
+	max ← ≠lines
 	# •Show to_finds ← {𝕩 GenSquares  <1‿2}¨ ↕max
-	crds←  < (⥊m)/⥊(↕∘≢) m←'#'= •Show >lines
-	F ←{𝕩 GenSquares  <𝕨}
-	+´ {𝕊c:
-		tfs ← (c⊸F¨ 1↓↕max)
-		+´ tfs {tf𝕊𝕩:  3=+´ ( >crds)∊˜  tf }¨ <c
-	}¨ > crds
+	crds←  < (⥊m)/⥊(↕∘≢) m←'#'= >lines
+	res ←+´ {𝕊c‿crds:
+		# tfs ← (c⊸{𝕩 GenSquares  <𝕨}¨ 1↓↕max)
+		# +´ tfs {tf𝕊𝕩:  3=+´ ( crds)∊˜  tf }¨ <c
+		y‿x ← c
+		≠ /⟜crds (crds)⊸∊˜  >c<⊸+ ⌊0.5⊸+ √⁼ ⊒∘⊐⊸/ +´˘ ⍉√ -⟜c ⍉/⟜crds ⌈´˘⍉c=⍉crds
+	}˘ >¨ >(¯1⊸↓∘↓)⊸(⋈˜¨)> crds
+	end ← •Monotime @
+	•Show •Fmt⊸∾⟜" seconds" ⌊⌾(1000⊸×)end-start
+	res
 }
 
 PartTwo ← {𝕊lines:
