@@ -16,16 +16,11 @@ RLog ← {msg𝕊val:
 	val
 }
 
-# •Exit •Show ↓↕5
 PartOne ← {𝕊lines:
-	start ← •Monotime @
 	crds ← >(⥊m)/⥊(↕∘≢) m←'#'= >lines
-	res ←+´ {𝕊c:
+	+´ {𝕊c:
 		≠ /⟜crds crds∊  >c<⊸+  ⊒∘⊐⊸/ 0⊸≤⊸/ +´˘ -⟜c⌾⍉ /⟜crds ⌈´˘ c⊸=⌾⍉ crds
 	}˘ crds
-	end ← •Monotime @
-	•Show •Fmt⊸∾⟜" seconds" ⌊⌾(1000⊸×)end-start
-	res
 }
 
 PartTwo ← {𝕊lines:
